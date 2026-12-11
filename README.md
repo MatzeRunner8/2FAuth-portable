@@ -41,7 +41,7 @@ npm ci; npm run build                       # frontend -> public/build (committe
 
 ### License
 
-2FAuth is MIT-licensed © Bubka ([LICENSE](LICENSE)); the changes in this fork are released under the same license. The frontend components ([2FAuth-Components](https://github.com/MatzeRunner8/2FAuth-Components)) are AGPL-3.0. The release ZIP contains PHP (PHP License v3.01) and the Microsoft Visual C++ runtime DLLs.
+2FAuth is licensed under the GNU AGPL-3.0 © Bubka ([LICENSE](LICENSE)); the changes in this fork are released under the same license. The frontend components ([2FAuth-Components](https://github.com/MatzeRunner8/2FAuth-Components)) are AGPL-3.0 as well. (Upstream's `composer.json` says MIT, but the LICENSE file is the AGPL.) The release ZIP contains PHP (PHP License v3.01) and the Microsoft Visual C++ runtime DLLs.
 
 ---
 

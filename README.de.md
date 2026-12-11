@@ -61,8 +61,8 @@ npm ci; npm run build
 
 ## Lizenz
 
-- 2FAuth steht unter MIT © Bubka ([LICENSE](LICENSE)). Die Änderungen in diesem Fork stehen unter derselben Lizenz.
-- Die Frontend-Komponenten ([2FAuth-Components](https://github.com/MatzeRunner8/2FAuth-Components)) stehen unter AGPL-3.0.
+- 2FAuth steht unter der GNU AGPL-3.0 © Bubka ([LICENSE](LICENSE)). Die Änderungen in diesem Fork stehen unter derselben Lizenz. Die `composer.json` des Originals nennt zwar MIT, maßgeblich ist aber die LICENSE-Datei.
+- Die Frontend-Komponenten ([2FAuth-Components](https://github.com/MatzeRunner8/2FAuth-Components)) stehen ebenfalls unter AGPL-3.0.
 - Das Release-ZIP enthält außerdem PHP (PHP License v3.01) und die Laufzeit-DLLs von Microsoft Visual C++.
 
 Wer das Originalprojekt unterstützen möchte: [Ko-fi von Bubka](https://ko-fi.com/bubka).

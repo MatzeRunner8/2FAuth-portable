@@ -109,7 +109,7 @@ $bw.Flush()
 [assembly: System.Reflection.AssemblyTitle("2FAuth portabel")]
 [assembly: System.Reflection.AssemblyProduct("2FAuth")]
 [assembly: System.Reflection.AssemblyDescription("2FAuth portabel - Startprogramm")]
-[assembly: System.Reflection.AssemblyCopyright("2FAuth (c) Bubka, MIT; portabel: justbox")]
+[assembly: System.Reflection.AssemblyCopyright("2FAuth (c) Bubka, AGPL-3.0; portabel: justbox")]
 [assembly: System.Reflection.AssemblyVersion("$ver4")]
 [assembly: System.Reflection.AssemblyFileVersion("$ver4")]
 [assembly: System.Reflection.AssemblyInformationalVersion("$ver")]

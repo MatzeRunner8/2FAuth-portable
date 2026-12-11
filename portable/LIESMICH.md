@@ -1,4 +1,4 @@
-# 2FAuth portabel 9.1.0+de.1
+# 2FAuth portabel 9.1.0+de.2
 
 2FAuth verwaltet 2FA-Konten und zeigt deren Einmalcodes (TOTP, HOTP, Steam) an. Diese Fassung läuft ohne Installation unter Windows (x64), komplett aus diesem Ordner. Sie ist nur auf diesem PC erreichbar.
 
@@ -61,7 +61,7 @@ Für ein **Update** ersetzt du `2FAuth.exe`, `app\` und `php\` durch die neue Fa
 
 ## Lizenzen
 
-- 2FAuth: MIT, © Bubka (`LICENSE-2FAuth.txt`), <https://github.com/Bubka/2FAuth>
+- 2FAuth: GNU AGPL-3.0, © Bubka (`LICENSE-2FAuth.txt`), <https://github.com/Bubka/2FAuth>. Diese Fassung steht unter derselben Lizenz.
 - 2FAuth-Components (im Frontend enthalten): AGPL-3.0 (`LICENSE-2FAuth-Components.txt`), Original <https://github.com/Bubka/2FAuth-Components>
 - PHP: PHP License v3.01 (`php\license.txt`)
 - Visual-C++-Laufzeit (`php\vcruntime140*.dll`, `php\msvcp140.dll`): Microsoft, weitergegeben als Teil des Programms

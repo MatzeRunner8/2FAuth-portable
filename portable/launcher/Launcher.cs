@@ -18,7 +18,7 @@ namespace TwoFAuthPortable
 {
     internal static class Program
     {
-        public const string Version = "9.1.0+de.1";
+        public const string Version = "9.1.0+de.2";
         public const string Title = "2FAuth";
 
         // --ohne-browser: Server starten, aber keinen Browser öffnen (für Tests)
