@@ -11,7 +11,10 @@ param(
     [string]$Composer = (Join-Path (Split-Path (Split-Path $PSScriptRoot)) '2FAuth-build\composer.phar'),
     [string]$Work = (Join-Path (Split-Path (Split-Path $PSScriptRoot)) '2FAuth-build')
 )
-$ErrorActionPreference = 'Stop'
+# Cmdlets brechen bei Fehlern ab; native Programme (php, git, tar) werden ueber $LASTEXITCODE geprueft,
+# damit ihre stderr-Ausgabe unter Windows PowerShell 5.1 nicht als Abbruch gilt.
+$ErrorActionPreference = 'Continue'
+$PSDefaultParameterValues['*:ErrorAction'] = 'Stop'
 $src = Split-Path $PSScriptRoot
 $php = Join-Path $PhpDir 'php.exe'
 
