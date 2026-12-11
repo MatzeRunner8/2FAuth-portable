@@ -29,9 +29,17 @@
      * @param {string} uri 
      */
     function openInBrowser(uri) {
-        const a = document.createElement('a')
-        a.setAttribute('href', uri)
-        a.dispatchEvent(new MouseEvent("click", { 'view': window, 'bubbles': true, 'cancelable': true }))
+        // jb: only open http(s) targets, in a new tab without opener and referrer
+        let url
+        try {
+            url = new URL(/^https?:\/\//i.test(uri) ? uri : 'https://' + uri)
+        } catch {
+            return
+        }
+        if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+            return
+        }
+        window.open(url.href, '_blank', 'noopener,noreferrer')
     }
 
     /**

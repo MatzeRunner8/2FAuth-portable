@@ -85,6 +85,7 @@ export default defineConfig({
         dedupe: [
             'pinia',
             '@kyvg/vue3-notification',
+            'vue-i18n', // jb: one patched copy instead of one per linked component package
         ],
     },
     build: {

@@ -29,7 +29,7 @@ $preferences = [
     'defaultCaptureMode'        => envUnlessEmpty('USERPREF_DEFAULT__DEFAULT_CAPTURE_MODE', 'livescan'),
     'useDirectCapture'          => envUnlessEmpty('USERPREF_DEFAULT__USE_DIRECT_CAPTURE', false),
     'useWebauthnOnly'           => envUnlessEmpty('USERPREF_DEFAULT__USE_WEBAUTHN_ONLY', false),
-    'getOfficialIcons'          => envUnlessEmpty('USERPREF_DEFAULT__GET_OFFICIAL_ICONS', true),
+    'getOfficialIcons'          => envUnlessEmpty('USERPREF_DEFAULT__GET_OFFICIAL_ICONS', false),
     'theme'                     => envUnlessEmpty('USERPREF_DEFAULT__THEME', 'system'),
     'formatPassword'            => envUnlessEmpty('USERPREF_DEFAULT__FORMAT_PASSWORD', true),
     'formatPasswordBy'          => envUnlessEmpty('USERPREF_DEFAULT__FORMAT_PASSWORD_BY', 0.5),
@@ -63,7 +63,7 @@ return [
     |
     */
 
-    'version' => '9.1.0',
+    'version' => '9.1.0+de.1',
     'repository' => 'https://github.com/Bubka/2FAuth',
     'latestReleaseUrl' => 'https://api.github.com/repos/Bubka/2FAuth/releases/latest',
     'installDocUrl' => 'https://docs.2fauth.app/getting-started/installation/self-hosted-server/',
@@ -81,6 +81,7 @@ return [
     'config' => [
         'isDemoApp' => env('IS_DEMO_APP', false),
         'isTestingApp' => env('IS_TESTING_APP', false),
+        'isPortableApp' => env('TWOFAUTH_PORTABLE', false), // jb: portable single-person Windows build
         'trustedProxies' => env('TRUSTED_PROXIES', null),
         'authProxyAllowedOrigins' => env('AUTH_PROXY_ALLOWED_ORIGINS', null),
         'outgoingProxy' => env('PROXY_FOR_OUTGOING_REQUESTS', ''),
@@ -167,7 +168,7 @@ return [
 
     'settings' => [
         'useEncryption' => false,
-        'checkForUpdate' => true,
+        'checkForUpdate' => false, // jb: no GitHub release check by default
         'lastRadarScan' => 0,
         'latestRelease' => false,
         'disableRegistration' => false,

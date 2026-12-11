@@ -29,8 +29,6 @@ class AddContentSecurityPolicyHeaders
                 $authorizedAddresses[] = $appSource;
             }
 
-            $authorizedAddresses[] = 'https://fastly.jsdelivr.net:*';
-
             // We add custom asset url if defined
             $assetUrl = (string) config('app.asset_url');
 

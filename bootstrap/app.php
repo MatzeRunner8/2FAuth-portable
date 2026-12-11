@@ -44,6 +44,14 @@ $app = new Illuminate\Foundation\Application(
     $_ENV['APP_BASE_PATH'] ?? dirname(__DIR__)
 );
 
+// jb: portable mode - keep .env and storage in a separate data folder
+$twofauthDataDir = getenv('TWOFAUTH_DATA_DIR');
+
+if (is_string($twofauthDataDir) && $twofauthDataDir !== '' && is_dir($twofauthDataDir)) {
+    $app->useEnvironmentPath($twofauthDataDir);
+    $app->useStoragePath($twofauthDataDir . DIRECTORY_SEPARATOR . 'storage');
+}
+
 /*
 |--------------------------------------------------------------------------
 | Bind Important Interfaces

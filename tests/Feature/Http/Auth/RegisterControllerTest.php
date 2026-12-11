@@ -110,6 +110,49 @@ class RegisterControllerTest extends FeatureTestCase
     }
 
     #[Test]
+    public function test_register_first_user_in_portable_mode_closes_registration_and_enables_encryption()
+    {
+        // jb: portable single-person build
+        config(['2fauth.config.isPortableApp' => true]);
+        $this->assertDatabaseCount('users', 0);
+
+        $this->json('POST', '/user', [
+            'name'                  => self::USERNAME,
+            'email'                 => self::EMAIL,
+            'password'              => self::PASSWORD,
+            'password_confirmation' => self::PASSWORD,
+        ])->assertCreated();
+
+        $this->assertTrue((bool) Settings::get('disableRegistration'));
+        $this->assertTrue((bool) Settings::get('useEncryption'));
+
+        $this->app['auth']->forgetGuards();
+
+        $this->json('POST', '/user', [
+            'name'                  => 'jane',
+            'email'                 => self::EMAIL_NOT_IN_FILTERING_LIST,
+            'password'              => self::PASSWORD,
+            'password_confirmation' => self::PASSWORD,
+        ])->assertForbidden();
+
+        $this->assertDatabaseCount('users', 1);
+    }
+
+    #[Test]
+    public function test_register_first_user_outside_portable_mode_keeps_settings()
+    {
+        $this->json('POST', '/user', [
+            'name'                  => self::USERNAME,
+            'email'                 => self::EMAIL,
+            'password'              => self::PASSWORD,
+            'password_confirmation' => self::PASSWORD,
+        ])->assertCreated();
+
+        $this->assertFalse((bool) Settings::get('disableRegistration'));
+        $this->assertFalse((bool) Settings::get('useEncryption'));
+    }
+
+    #[Test]
     public function test_register_first_user_only_as_admin()
     {
         $this->assertDatabaseCount('users', 0);

@@ -32,9 +32,9 @@ class SettingControllerTest extends FeatureTestCase
 
     private const TWOFAUTH_NATIVE_SETTING = 'checkForUpdate';
 
-    private const TWOFAUTH_NATIVE_SETTING_DEFAULT_VALUE = true;
+    private const TWOFAUTH_NATIVE_SETTING_DEFAULT_VALUE = false; // jb: release check off by default
 
-    private const TWOFAUTH_NATIVE_SETTING_CHANGED_VALUE = false;
+    private const TWOFAUTH_NATIVE_SETTING_CHANGED_VALUE = true;
 
     private const USER_DEFINED_SETTING = 'mySetting';
 

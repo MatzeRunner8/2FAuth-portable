@@ -4,10 +4,16 @@
     import { useBusStore } from '@/stores/bus'
     import { UseColorMode } from '@vueuse/components'
     import { useNotify } from '@2fauth/ui'
-    import { QrcodeStream } from 'vue-qrcode-reader'
+    import { QrcodeStream, setZXingModuleOverrides } from 'vue-qrcode-reader'
+    // jb: load the ZXing WebAssembly decoder from this server, not from fastly.jsdelivr.net
+    import zxingReaderWasmUrl from 'zxing-wasm/reader/zxing_reader.wasm?url'
     import { useI18n } from 'vue-i18n'
     import { useErrorHandler } from '@2fauth/stores'
     import { LucideLock, LucideVideoOff, LucideStar, LucideCamera } from '@lucide/vue'
+
+    setZXingModuleOverrides({
+        locateFile: (path, prefix) => path.endsWith('.wasm') ? zxingReaderWasmUrl : prefix + path,
+    })
 
     const errorHandler = useErrorHandler()
     const { t } = useI18n()

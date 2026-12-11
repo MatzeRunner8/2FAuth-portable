@@ -72,6 +72,14 @@ class RegisterController extends Controller
             $user->promoteToAdministrator();
             $user->save();
             Log::notice(sprintf('User ID #%s set as administrator', $user->id));
+
+            // jb: portable single-person build - close the registration after the first (admin)
+            // account and keep the secrets encrypted in the database from the start.
+            if (config('2fauth.config.isPortableApp')) {
+                Settings::set('disableRegistration', true);
+                Settings::set('useEncryption', true);
+                Log::notice('Portable mode: registration closed, database encryption enabled');
+            }
         }
 
         return $user;

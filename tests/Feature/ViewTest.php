@@ -56,6 +56,7 @@ class ViewTest extends FeatureTestCase
     public function test_calling_index_fires_ScanForNewReleaseCalled_event()
     {
         Event::fake();
+        Settings::set('checkForUpdate', true); // jb: the release check is off by default
 
         $this->get('/');
 
