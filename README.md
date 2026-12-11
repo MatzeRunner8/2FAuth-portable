@@ -1,3 +1,50 @@
+# 2FAuth portable for Windows (unofficial fork)
+
+> **This is an unofficial fork by justbox – not affiliated with the 2FAuth project.**
+> Original project, documentation and support: [Bubka/2FAuth](https://github.com/Bubka/2FAuth) · [docs.2fauth.app](https://docs.2fauth.app/)
+> Deutsch: [README.de.md](README.de.md)
+
+This branch (`jb-de`) turns 2FAuth 9.1.0 into a **portable Windows app** for one person on one PC, with privacy-safe defaults and fixed German texts. The upstream README follows further below.
+
+**Download:** [Releases](https://github.com/MatzeRunner8/2FAuth-portable/releases) – unzip, start `2FAuth.exe`, register your account in the browser (`http://localhost:8079`). No installation, no admin rights; all data stays in the folder `Daten` next to the program.
+
+### What is different from upstream
+
+**No phoning home** (there was no tracking upstream, but some outgoing connections)
+- GitHub release check: off by default
+- "Get official icons": off by default (it sends the service name of every new account to jsDelivr or 2fa.directory/GitHub)
+- QR live scan: the ZXing WebAssembly decoder is served by 2FAuth itself instead of `fastly.jsdelivr.net`; the Content Security Policy allows no third-party host
+
+**Security**
+- Dependencies updated within their version ranges: `composer audit`, `npm audit` and `pnpm audit` report 0 known vulnerabilities (upstream lock file: 25 advisories, e.g. Laravel, Symfony, Guzzle, Carbon)
+- PHP's built-in server listens on 127.0.0.1 only; a router script rejects foreign `Host` headers (DNS rebinding), blocks cross-site GET requests to routes with side effects and serves uploaded icons sandboxed with `nosniff`
+- Portable mode: after the first (admin) account, registration is closed and database encryption of the secrets is switched on
+- "Open in browser" for non-2FA QR codes opens only http/https URLs in a new tab without opener
+- Hardened `php.ini` (no error display, no function arguments in traces)
+
+**German**
+- German UI and time zone Europe/Berlin preset; 110 wrong German strings fixed (e.g. "Registrieren" was "Anmelden"); missing `zh-TW` language label added
+
+**Portable packaging** (`portable/`)
+- `2FAuth.exe`: small tray launcher (.NET Framework 4.8) that prepares the data folder, runs migrations, starts `php -S` and stops it on exit (job object)
+- `router.php`, `php.ini`, `build-portable.ps1` (builds the folder and the ZIP from `HEAD`), `LIESMICH.md`
+- `TWOFAUTH_DATA_DIR` keeps `.env` and `storage` outside the app folder
+
+### Building
+
+Needs PHP 8.4 NTS x64, Composer, Node.js, Visual Studio (Roslyn `csc`) and [MatzeRunner8/2FAuth-Components](https://github.com/MatzeRunner8/2FAuth-Components) (branch `jb-de`) checked out next to this repository:
+
+```powershell
+npm ci; npm run build                       # frontend -> public/build (committed)
+.\portable\build-portable.ps1 -PhpDir <php> -Composer <composer.phar> -Out <target>
+```
+
+### License
+
+2FAuth is MIT-licensed © Bubka ([LICENSE](LICENSE)); the changes in this fork are released under the same license. The frontend components ([2FAuth-Components](https://github.com/MatzeRunner8/2FAuth-Components)) are AGPL-3.0. The release ZIP contains PHP (PHP License v3.01) and the Microsoft Visual C++ runtime DLLs.
+
+---
+
 # 2FAuth
 
 ![Docker build status](https://img.shields.io/github/actions/workflow/status/bubka/2fauth/ci-docker-test.yml?branch=master&style=flat-square)

@@ -128,6 +128,9 @@ if ($LASTEXITCODE) { throw 'Startprogramm konnte nicht gebaut werden.' }
 # 4) Texte
 Copy-Item "$PSScriptRoot\LIESMICH.md" (Join-Path $Out 'LIESMICH.md') -Force
 Copy-Item "$src\LICENSE" (Join-Path $Out 'LICENSE-2FAuth.txt') -Force
+$components = Join-Path (Split-Path $src) '2FAuth-Components\LICENSE'
+if (-not (Test-Path $components)) { throw "Lizenz der Komponenten fehlt: $components" }
+Copy-Item $components (Join-Path $Out 'LICENSE-2FAuth-Components.txt') -Force
 
 # 5) ZIP ohne Daten
 $dist = Join-Path $Work 'dist'

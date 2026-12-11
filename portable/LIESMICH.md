@@ -62,5 +62,13 @@ Für ein **Update** ersetzt du `2FAuth.exe`, `app\` und `php\` durch die neue Fa
 ## Lizenzen
 
 - 2FAuth: MIT, © Bubka (`LICENSE-2FAuth.txt`), <https://github.com/Bubka/2FAuth>
-- 2FAuth-Components (im Frontend enthalten): AGPL-3.0, <https://github.com/Bubka/2FAuth-Components>
+- 2FAuth-Components (im Frontend enthalten): AGPL-3.0 (`LICENSE-2FAuth-Components.txt`), Original <https://github.com/Bubka/2FAuth-Components>
 - PHP: PHP License v3.01 (`php\license.txt`)
+- Visual-C++-Laufzeit (`php\vcruntime140*.dll`, `php\msvcp140.dll`): Microsoft, weitergegeben als Teil des Programms
+
+## Quelltext dieser Fassung
+
+- <https://github.com/MatzeRunner8/2FAuth-portable> (Zweig `jb-de`, Ordner `portable/` für Startprogramm und Build)
+- <https://github.com/MatzeRunner8/2FAuth-Components> (Zweig `jb-de`)
+
+Inoffizielle Fassung von justbox. Sie gehört nicht zum 2FAuth-Projekt. Fehler dieser Fassung bitte unter <https://github.com/MatzeRunner8/2FAuth-portable/issues> melden, nicht beim Original.
