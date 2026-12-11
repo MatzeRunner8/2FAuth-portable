@@ -33,8 +33,8 @@ Für ein **Update** ersetzt du `2FAuth.exe`, `app\` und `php\` durch die neue Fa
 ## Was gegenüber dem Original geändert ist
 
 **Kein Nach-Hause-Telefonieren**
-- Die Suche nach neuen Versionen (GitHub) ist standardmäßig aus. Einschalten unter Administration → Einstellungen.
-- Das automatische Laden „offizieller“ Icons ist standardmäßig aus. Es würde bei jedem neuen Konto den Dienstnamen an jsDelivr bzw. 2fa.directory/GitHub senden. Einschalten unter Optionen → Icons.
+- Die Suche nach neuen Versionen (GitHub) ist standardmäßig aus. Einschalten unter Admin-Panel → App-Einrichtung → „Auf neue Version prüfen“.
+- Das automatische Laden „offizieller“ Icons ist standardmäßig aus. Es würde bei jedem neuen Konto den Dienstnamen an jsDelivr bzw. 2fa.directory/GitHub senden. Einschalten unter Einstellungen → Optionen → „Offizielle Symbole abrufen“.
 - Der QR-Scanner lädt sein WebAssembly-Modul aus 2FAuth selbst statt vom CDN fastly.jsdelivr.net. Die Inhaltsrichtlinie (CSP) erlaubt keinen fremden Server mehr.
 - Tracking oder Statistik gab es im Original nicht.
 
@@ -49,7 +49,8 @@ Für ein **Update** ersetzt du `2FAuth.exe`, `app\` und `php\` durch die neue Fa
 - Die eigene `php.ini` zeigt keine Fehler an und gibt in Fehlerprotokollen keine Funktionsargumente aus.
 
 **Deutsch**
-- Oberfläche auf Deutsch voreingestellt (Optionen → Sprache), Zeitzone Europe/Berlin.
+- Oberfläche auf Deutsch voreingestellt (Einstellungen → Optionen → Sprache), Zeitzone Europe/Berlin, auch die Anmeldeseite ist deutsch.
+- Übersetzung korrigiert (u. a. „Registrieren“ statt „Anmelden“, „Optionen“ statt „Einstellungen“, fehlende Sprachnamen).
 
 ## Bekannte Einschränkungen
 

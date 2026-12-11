@@ -1,1 +1,0 @@
-import{f as e}from"./app-PIP001nh.js";var t=e(`bus`,{state:()=>({migrationUri:null,decodedUri:null,inManagementMode:!1,editedGroupName:null,username:null}),actions:{}});export{t};

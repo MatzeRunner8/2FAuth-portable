@@ -180,6 +180,10 @@ namespace TwoFAuthPortable
             };
             foreach (string d in dirs) Directory.CreateDirectory(d);
 
+            // Grundausstattung aus app\storage übernehmen (z. B. das Platzhalter-Icon noicon.svg),
+            // vorhandene Dateien bleiben unangetastet
+            CopyMissing(Path.Combine(appDir, "storage"), Path.Combine(dataDir, "storage"));
+
             string iniPath = Path.Combine(dataDir, "2FAuth.ini");
             if (!File.Exists(iniPath))
             {
@@ -206,6 +210,23 @@ namespace TwoFAuthPortable
             return IniFile.Load(iniPath);
         }
 
+        private static void CopyMissing(string from, string to)
+        {
+            if (!Directory.Exists(from)) return;
+            Directory.CreateDirectory(to);
+            foreach (string file in Directory.GetFiles(from))
+            {
+                string name = Path.GetFileName(file);
+                if (name.Equals(".gitignore", StringComparison.OrdinalIgnoreCase)) continue;
+                string target = Path.Combine(to, name);
+                if (!File.Exists(target)) File.Copy(file, target);
+            }
+            foreach (string dir in Directory.GetDirectories(from))
+            {
+                CopyMissing(dir, Path.Combine(to, Path.GetFileName(dir)));
+            }
+        }
+
         private static string BuildEnv()
         {
             byte[] key = new byte[32];
@@ -223,6 +244,8 @@ namespace TwoFAuthPortable
                 "APP_KEY=base64:" + Convert.ToBase64String(key) + "\r\n" +
                 "APP_DEBUG=false\r\n" +
                 "APP_TIMEZONE=UTC\r\n" +
+                "# Sprache, wenn der Browser keine unterstützte Sprache meldet\r\n" +
+                "APP_FALLBACK_LOCALE=de\r\n" +
                 "SITE_OWNER=\r\n" +
                 "\r\n" +
                 "LOG_CHANNEL=daily\r\n" +
