@@ -6,7 +6,9 @@
 
 This branch (`jb-de`) turns 2FAuth 9.1.0 into a **portable Windows app** for one person on one PC, with privacy-safe defaults and fixed German texts. The upstream README follows further below.
 
-**Download:** [Releases](https://github.com/MatzeRunner8/2FAuth-portable/releases) – unzip, start `2FAuth.exe`, register your account in the browser (`http://localhost:8079`). No installation, no admin rights; all data stays in the folder `Daten` next to the program.
+![2FAuth portable: account list in dark mode (example data)](portable/docs/screenshot-accounts-en-dark.png)
+
+**Download:** [Releases](https://github.com/MatzeRunner8/2FAuth-portable/releases) · **Website:** [matzerunner8.github.io/2fauth](https://matzerunner8.github.io/2fauth/) – unzip, start `2FAuth.exe`, register your account in the browser (`http://localhost:8079`). No installation, no admin rights; all data stays in the folder `Daten` next to the program.
 
 ### What is different from upstream
 

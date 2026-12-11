@@ -36,7 +36,7 @@ if ($LASTEXITCODE) { throw 'git archive fehlgeschlagen.' }
 tar -xf $tar -C $stage
 Remove-Item $tar
 
-$drop = 'tests', 'docs', 'docker', '.github', 'resources\js', 'portable\launcher', 'portable\php.ini',
+$drop = 'tests', 'docs', 'docker', '.github', 'resources\js', 'portable\launcher', 'portable\docs', 'portable\php.ini',
         'portable\build-portable.ps1', 'Dockerfile', 'nginx.conf', 'Procfile', 'app.json', 'phpunit.xml',
         'phpunit-mysql.xml', 'phpstan.neon', 'pint.json', '.env.testing', '.env.travis', '.travis.yml',
         '.styleci.yml', 'crowdin.yml', 'eslint.config.js', 'tsconfig.json', 'vite.config.js', 'vite.version.js',

@@ -6,6 +6,10 @@
 
 2FAuth verwaltet 2FA-Konten und zeigt deren Einmalcodes an (TOTP, HOTP, Steam). Dieser Zweig (`jb-de`) macht aus 2FAuth 9.1.0 ein **portables Windows-Programm** für eine Person an einem PC. Es telefoniert nicht nach Hause und hat korrigierte deutsche Texte.
 
+![2FAuth portabel: Kontenliste im dunklen Modus (Beispieldaten)](portable/docs/screenshot-accounts-de-dark.png)
+
+Webseite: [matzerunner8.github.io/de/2fauth](https://matzerunner8.github.io/de/2fauth/)
+
 ## Herunterladen und starten
 
 1. Das ZIP unter [Releases](https://github.com/MatzeRunner8/2FAuth-portable/releases) herunterladen und entpacken.
