@@ -21,9 +21,13 @@ namespace TwoFAuthPortable
         public const string Version = "9.1.0+de.1";
         public const string Title = "2FAuth";
 
+        // --ohne-browser: Server starten, aber keinen Browser öffnen (für Tests)
+        public static bool NoBrowser;
+
         [STAThread]
-        private static int Main()
+        private static int Main(string[] args)
         {
+            NoBrowser = Array.Exists(args, a => string.Equals(a, "--ohne-browser", StringComparison.OrdinalIgnoreCase));
             string baseDir = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
             string mutexName = "Local\\2FAuthPortable_" + ShortHash(baseDir.ToLowerInvariant());
 
@@ -34,7 +38,7 @@ namespace TwoFAuthPortable
                 {
                     // Läuft schon: nur den Browser öffnen
                     var ini = IniFile.Load(Path.Combine(baseDir, "Daten", "2FAuth.ini"));
-                    Launcher.OpenBrowser(Launcher.ReadPort(ini));
+                    if (!NoBrowser) Launcher.OpenBrowser(Launcher.ReadPort(ini));
                     return 0;
                 }
 
@@ -148,7 +152,7 @@ namespace TwoFAuthPortable
                 }
 
                 tray.Text = Program.Title + " " + Program.Version + " – Port " + port;
-                OpenBrowser(port);
+                if (!Program.NoBrowser) OpenBrowser(port);
                 return true;
             }
             catch (Exception ex)

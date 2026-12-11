@@ -47,9 +47,9 @@ Push-Location $stage
 try {
     & $php $Composer install --no-dev --optimize-autoloader --no-scripts --no-interaction --no-progress
     if ($LASTEXITCODE) { throw 'composer install fehlgeschlagen.' }
-    & $php artisan package:discover --ansi
+    & $php artisan package:discover --no-ansi
     if ($LASTEXITCODE) { throw 'package:discover fehlgeschlagen.' }
-    & $php $Composer audit --no-dev --no-interaction
+    & $php $Composer audit --no-dev --no-interaction --abandoned=report
     if ($LASTEXITCODE -and $LASTEXITCODE -ne 0) { Write-Warning "composer audit meldet Befunde (Exit $LASTEXITCODE)." }
 } finally { Pop-Location }
 
